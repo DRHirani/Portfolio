@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhawal R. Hirani — Software Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── THEME TOKENS ─────────────────────────────── */
+    :root {
+      --bg:         #fafaf9;
+      --bg2:        #f2f1ef;
+      --bg3:        #e8e7e4;
+      --ink:        #0f0f0f;
+      --ink2:       #3a3a3a;
+      --muted:      #888884;
+      --border:     #e0dedd;
+      --accent:     #0f0f0f;
+      --accent-inv: #fafaf9;
+      --tag-bg:     #ebebea;
+      --tag-ink:    #555552;
+      --card-bg:    #ffffff;
+      --shadow:     0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
+      --shadow-md:  0 2px 8px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.06);
+      --toggle-bg:  #e0dedd;
+      --scrollbar:  #d0cfcc;
+    }
+
+    [data-theme="dark"] {
+      --bg:         #111110;
+      --bg2:        #1a1917;
+      --bg3:        #232220;
+      --ink:        #f0efed;
+      --ink2:       #c8c7c4;
+      --muted:      #706f6b;
+      --border:     #2a2927;
+      --accent:     #f0efed;
+      --accent-inv: #111110;
+      --tag-bg:     #232220;
+      --tag-ink:    #a0a09c;
+      --card-bg:    #1a1917;
+      --shadow:     0 1px 3px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.2);
+      --shadow-md:  0 2px 8px rgba(0,0,0,.35), 0 12px 32px rgba(0,0,0,.25);
+      --toggle-bg:  #2a2927;
+      --scrollbar:  #2a2927;
+    }
+
+    /* ── RESET ───────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      transition: background .35s ease, color .35s ease;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── SCROLLBAR ───────────────────────────────── */
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 2px; }
+
+    /* ── SIDEBAR ─────────────────────────────────── */
+    .sidebar {
+      position: fixed;
+      right: 0; top: 0; bottom: 0;
+      width: 56px;
+      border-left: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      z-index: 100;
+      transition: background .35s, border-color .35s;
+    }
+
+    .sidebar a,
+    .sidebar button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: color .2s, background .2s;
+    }
+
+    .sidebar a:hover,
+    .sidebar button:hover {
+      color: var(--ink);
+      background: var(--bg3);
+    }
+
+    /* theme toggle sun/moon */
+    #theme-toggle .icon-sun  { display: none; }
+    #theme-toggle .icon-moon { display: block; }
+    [data-theme="dark"] #theme-toggle .icon-sun  { display: block; }
+    [data-theme="dark"] #theme-toggle .icon-moon { display: none; }
+
+    /* ── NAV ─────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      z-index: 99;
+      transition: background .35s, border-color .35s;
+    }
+
+    .nav-logo {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -.02em;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── MAIN LAYOUT ─────────────────────────────── */
+    .wrapper {
+      margin-right: 56px;
+      padding-top: 56px;
+    }
+
+    /* ── SECTION COMMON ──────────────────────────── */
+    section {
+      padding: 96px 40px;
+      border-bottom: 1px solid var(--border);
+      max-width: 960px;
+    }
+
+    .sec-eyebrow {
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* ── HERO ────────────────────────────────────── */
+    #hero {
+      padding: 120px 40px 100px;
+      border-bottom: 1px solid var(--border);
+      max-width: 100%;
+    }
+
+    .hero-inner { max-width: 860px; }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--tag-bg);
+      color: var(--tag-ink);
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 36px;
+    }
+
+    .hero-tag .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(52px, 9vw, 96px);
+      font-weight: 800;
+      line-height: .95;
+      letter-spacing: -.035em;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+
+    h1 .line2 {
+      color: var(--muted);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.75;
+      margin-bottom: 44px;
+    }
+
+    .hero-sub strong { color: var(--ink2); font-weight: 500; }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 64px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .02em;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all .2s;
+      border: 1px solid transparent;
+    }
+
+    .btn-dark {
+      background: var(--accent);
+      color: var(--accent-inv);
+      border-color: var(--accent);
+    }
+
+    .btn-dark:hover { opacity: .85; }
+
+    .btn-light {
+      background: transparent;
+      color: var(--ink2);
+      border-color: var(--border);
+    }
+
+    .btn-light:hover {
+      background: var(--bg2);
+      border-color: var(--bg3);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item .num {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -.03em;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-item .label {
+      font-size: .72rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── ABOUT ───────────────────────────────────── */
+    #about { max-width: 960px; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .about-body p {
+      font-size: .9rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .about-body p strong { color: var(--ink2); font-weight: 500; }
+
+    .info-rows { margin-top: 32px; }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .82rem;
+    }
+
+    .info-row .key { color: var(--muted); }
+    .info-row .val { color: var(--ink); font-weight: 500; }
+    .info-row .val.avail { color: #22c55e; }
+
+    /* ── STACK ───────────────────────────────────── */
+    #stack { max-width: 960px; }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .stack-cell {
+      background: var(--bg);
+      padding: 24px 28px;
+      transition: background .2s;
+    }
+
+    .stack-cell:hover { background: var(--bg2); }
+
+    .stack-cell-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-ink);
+      font-size: .74rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 400;
+      transition: background .2s, color .2s;
+    }
+
+    .tag:hover {
+      background: var(--accent);
+      color: var(--accent-inv);
+    }
+
+    /* ── PROJECTS ────────────────────────────────── */
+    #projects { max-width: 960px; }
+
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      padding: 28px 32px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      transition: background .2s;
+      cursor: default;
+    }
+
+    .project-row:last-child { border-bottom: none; }
+    .project-row:hover { background: var(--bg2); }
+
+    .project-row.featured {
+      background: var(--bg2);
+    }
+
+    .project-row.featured:hover { background: var(--bg3); }
+
+    .proj-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .proj-num {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: .7rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .proj-badge {
+      font-size: .66rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+
+    .proj-badge.ongoing {
+      background: rgba(251, 146, 60, .12);
+      color: #f97316;
+      border: 1px solid rgba(251, 146, 60, .25);
+    }
+
+    .proj-badge.done {
+      background: var(--tag-bg);
+      color: var(--muted);
+    }
+
+    h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .proj-desc {
+      font-size: .83rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 14px;
+    }
+
+    .proj-desc strong { color: var(--ink2); font-weight: 500; }
+
+    .proj-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .proj-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: color .2s, border-color .2s, background .2s;
+    }
+
+    .proj-links a:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+      background: var(--bg2);
+    }
+
+    /* ── EDUCATION ───────────────────────────────── */
+    #education { max-width: 960px; }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .edu-col-title {
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .edu-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 12px;
+      transition: background .2s, border-color .2s, box-shadow .2s;
+    }
+
+    .edu-card:hover {
+      border-color: var(--ink2);
+      box-shadow: var(--shadow);
+    }
+
+    .edu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .edu-card h4 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -.01em;
+    }
+
+    .edu-card .year {
+      font-size: .72rem;
+      color: var(--muted);
+      background: var(--tag-bg);
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .edu-card .inst {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .edu-card .score {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+      font-size: .72rem;
+      color: #22c55e;
+      background: rgba(34,197,94,.08);
+      padding: 3px 9px;
+      border-radius: 100px;
+    }
+
+    .cert-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cert-card:last-child { border-bottom: none; }
+
+    .cert-icon {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--muted);
+    }
+
+    .cert-name {
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .cert-issuer {
+      font-size: .75rem;
+      color: var(--muted);
+    }
+
+    /* Hackathon card */
+    .hack-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: border-color .2s;
+    }
+
+    .hack-card:hover { border-color: var(--ink2); }
+
+    .hack-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .hack-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: .98rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -.01em;
+      margin-bottom: 3px;
+    }
+
+    .hack-sub {
+      font-size: .78rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .hack-desc {
+      font-size: .8rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    /* ── CONTACT ─────────────────────────────────── */
+    #contact {
+      max-width: 960px;
+      border-bottom: none;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .contact-headline {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -.035em;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .contact-sub {
+      font-size: .88rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: .83rem;
+      background: var(--bg);
+      transition: background .2s;
+    }
+
+    .contact-row:last-child { border-bottom: none; }
+    .contact-row:hover { background: var(--bg2); }
+
+    .contact-row .cr-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .contact-row .cr-val {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .contact-row .ext {
+      color: var(--muted);
+      font-size: .72rem;
+    }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer {
+      margin-right: 56px;
+      padding: 24px 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .74rem;
+      color: var(--muted);
+      transition: border-color .35s;
+    }
+
+    /* ── REVEAL ANIMATIONS ───────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: .08s; }
+    .d2 { transition-delay: .16s; }
+    .d3 { transition-delay: .24s; }
+    .d4 { transition-delay: .32s; }
+
+    /* ── MOBILE ──────────────────────────────────── */
+    @media (max-width: 700px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      section { padding: 64px 20px; }
+      #hero { padding: 80px 20px 64px; }
+      .about-grid, .edu-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .stack-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 44px; }
+      .sidebar { width: 48px; }
+      .wrapper { margin-right: 48px; }
+      nav { right: 48px; }
+      footer { margin-right: 48px; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <!-- Theme toggle -->
+    <button id="theme-toggle" title="Toggle theme" aria-label="Toggle dark/light mode">
+      <!-- Moon (shown in light mode) -->
+      <svg class="icon-moon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+      </svg>
+      <!-- Sun (shown in dark mode) -->
+      <svg class="icon-sun" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+
+    <!-- GitHub -->
+    <a href="https://github.com/DRHirani" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+      <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.185 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.021C22 6.484 17.522 2 12 2z"/></svg>
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="http://www.linkedin.com/in/drhirani" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+
+    <!-- Email -->
+    <a href="mailto:dhawalhirani1803@gmail.com" title="Email" aria-label="Email">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </a>
+  </aside>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <span class="nav-logo">Dhawal.</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── MAIN ── -->
+  <div class="wrapper">
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-inner">
+        <div class="hero-tag" style="animation:fadeIn .5s ease both;">
+          <span class="dot"></span>
+          Open to opportunities
+        </div>
+
+        <h1 style="animation:fadeUp .65s .05s ease both;">
+          Hello, I am<br>
+          <span class="line2">Dhawal.</span>
+        </h1>
+
+        <p class="hero-sub" style="animation:fadeUp .65s .15s ease both;">
+          <strong>Software Developer</strong> based in Pune.
+          I build full-stack applications with clean backends and intuitive frontends —
+          using Java, Spring Boot, and ReactJS.
+        </p>
+
+        <div class="hero-actions" style="animation:fadeUp .65s .25s ease both;">
+          <a href="#projects" class="btn btn-dark">
+            View Projects
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="mailto:dhawalhirani1803@gmail.com" class="btn btn-light">Get In Touch</a>
+        </div>
+
+        <div class="hero-stats" style="animation:fadeUp .65s .35s ease both;">
+          <div class="stat-item">
+            <div class="num">3+</div>
+            <div class="label">Projects Built</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">89.66%</div>
+            <div class="label">Diploma Score</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">SIH '24</div>
+            <div class="label">Team Lead</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">B.E.</div>
+            <div class="label">Computer Eng.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <p class="sec-eyebrow reveal">01 — About Me</p>
+      <div class="about-grid">
+        <div class="reveal d1">
+          <h2>Detail-oriented developer with a taste for clean code.</h2>
+        </div>
+        <div class="reveal d2">
+          <div class="about-body">
+            <p>
+              I'm a <strong>Computer Engineering graduate</strong> from Savitribai Phule Pune University
+              with a strong foundation in Java and Spring Boot, complemented by hands-on experience
+              building modern React frontends.
+            </p>
+            <p>
+              I bring an <strong>analytical approach</strong> to debugging and problem-solving, and can
+              quickly learn emerging tools. I've led teams, shipped projects end-to-end, and I'm
+              actively expanding into ML, cloud computing, and game development.
+            </p>
+          </div>
+          <div class="info-rows">
+            <div class="info-row">
+              <span class="key">Location</span>
+              <span class="val">Pune, Maharashtra</span>
+            </div>
+            <div class="info-row">
+              <span class="key">Education</span>
+              <span class="val">B.E. Computer Engineering</span>
+            </div>
+            <div class="info-row">
+              <span class="key">Focus</span>
+              <span class="val">Full-Stack Development</span>
+            </div>
+            <div class="info-row">
+              <span class="key">Availability</span>
+              <span class="val avail">● Open to work</span>
+            </div>
+            <div class="info-row">
+              <span class="key">Preference</span>
+              <span class="val">On-site / Remote</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section id="stack">
+      <p class="sec-eyebrow reveal">02 — Tech Stack</p>
+      <h2 class="reveal d1" style="margin-bottom:32px;">Technologies I work with.</h2>
+
+      <div class="stack-grid reveal d2">
+        <div class="stack-cell">
+          <div class="stack-cell-title">Languages</div>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">Python</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML / CSS</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+        <div class="stack-cell">
+          <div class="stack-cell-title">Frameworks & Databases</div>
+          <div class="tags">
+            <span class="tag">Spring Boot</span>
+            <span class="tag">Spring AI</span>
+            <span class="tag">ReactJS</span>
+            <span class="tag">Vite</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">JDBC</span>
+          </div>
+        </div>
+        <div class="stack-cell">
+          <div class="stack-cell-title">DevOps & Tools</div>
+          <div class="tags">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Kubernetes</span>
+            <span class="tag">Render</span>
+            <span class="tag">Netlify</span>
+            <span class="tag">RESTful APIs</span>
+          </div>
+        </div>
+        <div class="stack-cell">
+          <div class="stack-cell-title">Interests</div>
+          <div class="tags">
+            <span class="tag">UI/UX Design</span>
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Cloud Computing</span>
+            <span class="tag">Game Dev</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Web3</span>
+            <span class="tag">Solidity</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <p class="sec-eyebrow reveal">03 — Projects</p>
+      <h2 class="reveal d1" style="margin-bottom:32px;">Things I've built.</h2>
+
+      <div class="projects-list reveal d2">
+
+        <!-- Captily -->
+        <div class="project-row featured">
+          <div>
+            <div class="proj-meta">
+              <span class="proj-num">01</span>
+              <span class="proj-badge ongoing">Ongoing</span>
+            </div>
+            <h3>Captily — Expense Tracker</h3>
+            <p class="proj-desc">
+              Full-stack financial tracker with a <strong>React frontend</strong> and <strong>Spring Boot backend</strong>.
+              Features an interactive dashboard, custom expense categories, and automated
+              <strong>Spring Email</strong> reports sent to users' inboxes. Deployed on Render + Netlify.
+            </p>
+            <div class="tags">
+              <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">ReactJS</span>
+              <span class="tag">MySQL</span><span class="tag">Spring Email</span><span class="tag">Render</span><span class="tag">Netlify</span>
+            </div>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/DRHirani" target="_blank" rel="noopener" title="GitHub">
+              <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.185 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.021C22 6.484 17.522 2 12 2z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- VibeScribe -->
+        <div class="project-row">
+          <div>
+            <div class="proj-meta">
+              <span class="proj-num">02</span>
+              <span class="proj-badge done">Mar 2026</span>
+            </div>
+            <h3>VibeScribe — AI Audio Transcriber</h3>
+            <p class="proj-desc">
+              Upload audio files for automated <strong>speech-to-text</strong> via Spring AI.
+              Integrated <strong>ChatGPT API</strong> to refine transcriptions and display them in a clean React UI built with Vite.
+            </p>
+            <div class="tags">
+              <span class="tag">Java</span><span class="tag">Spring AI</span>
+              <span class="tag">ReactJS</span><span class="tag">Vite</span><span class="tag">ChatGPT API</span>
+            </div>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/DRHirani" target="_blank" rel="noopener" title="GitHub">
+              <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.185 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.021C22 6.484 17.522 2 12 2z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- PulseFlow -->
+        <div class="project-row">
+          <div>
+            <div class="proj-meta">
+              <span class="proj-num">03</span>
+              <span class="proj-badge done">Jan 2026</span>
+            </div>
+            <h3>PulseFlow — Hospital Management System</h3>
+            <p class="proj-desc">
+              Command-line <strong>HMS built from scratch in Java</strong>, connected to MySQL via JDBC.
+              Handles patient registration, doctor lookup, and appointment scheduling reliably.
+            </p>
+            <div class="tags">
+              <span class="tag">Java</span><span class="tag">JDBC</span><span class="tag">MySQL</span><span class="tag">CLI</span>
+            </div>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/DRHirani" target="_blank" rel="noopener" title="GitHub">
+              <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.185 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.021C22 6.484 17.522 2 12 2z"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <p class="sec-eyebrow reveal">04 — Education & Credentials</p>
+      <h2 class="reveal d1" style="margin-bottom:40px;">My background.</h2>
+
+      <div class="edu-grid">
+        <!-- Left: Education -->
+        <div class="reveal d1">
+          <p class="edu-col-title">Education</p>
+
+          <div class="edu-card">
+            <div class="edu-card-header">
+              <h4>B.E. Computer Engineering</h4>
+              <span class="year">Jun 2025</span>
+            </div>
+            <p class="inst">Savitribai Phule Pune University<br>
+              <span style="font-size:.72rem;">JSPM's Jaywantrao College of Engineering</span>
+            </p>
+          </div>
+
+          <div class="edu-card">
+            <div class="edu-card-header">
+              <h4>Diploma in Computer Technology</h4>
+              <span class="year">Jul 2021</span>
+            </div>
+            <p class="inst">M.S.B.T.E · Bharati Vidyapeeth's JNIT</p>
+            <span class="score">
+              <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              89.66% — Distinction
+            </span>
+          </div>
+
+          <!-- Hackathon -->
+          <p class="edu-col-title" style="margin-top:32px;">Hackathon</p>
+          <div class="hack-card">
+            <div class="hack-icon">🏆</div>
+            <div>
+              <div class="hack-title">Smart India Hackathon 2024</div>
+              <div class="hack-sub">Team Lead · Jun 2024 · Pune</div>
+              <p class="hack-desc">
+                Led a team at India's largest national hackathon, building a Web3 solution
+                with smart contracts — handling architecture, coordination & delivery.
+              </p>
+              <div class="tags">
+                <span class="tag">ReactJS</span><span class="tag">Web3</span>
+                <span class="tag">Solidity</span><span class="tag">Smart Contracts</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Certifications -->
+        <div class="reveal d2">
+          <p class="edu-col-title">Certifications</p>
+
+          <div class="cert-card">
+            <div class="cert-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <div>
+              <div class="cert-name">Java & DBMS Fundamental Series</div>
+              <div class="cert-issuer">Scaler · Expected 2026 · <em>Ongoing</em></div>
+            </div>
+          </div>
+
+          <div class="cert-card">
+            <div class="cert-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <div class="cert-name">Cyber Security Management Job Simulation</div>
+              <div class="cert-issuer">ANZ · Forage · Jul 2025</div>
+            </div>
+          </div>
+
+          <div class="cert-card">
+            <div class="cert-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <div>
+              <div class="cert-name">Data Analytics Job Simulation</div>
+              <div class="cert-issuer">Deloitte · Forage · Jul 2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <p class="sec-eyebrow reveal">05 — Contact</p>
+      <div class="contact-grid">
+        <div class="reveal d1">
+          <h2 class="contact-headline">Let's work<br>together.</h2>
+          <p class="contact-sub">
+            I'm actively looking for full-time roles and internships in software development.
+            Open to a role, a project, or just a technical chat.
+          </p>
+          <a href="mailto:dhawalhirani1803@gmail.com" class="btn btn-dark">
+            Send an email
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="reveal d2">
+          <div class="contact-links">
+            <a href="mailto:dhawalhirani1803@gmail.com" class="contact-row">
+              <span class="cr-left">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Email
+              </span>
+              <span class="cr-val">dhawalhirani1803@gmail.com</span>
+            </a>
+            <a href="http://www.linkedin.com/in/drhirani" target="_blank" rel="noopener" class="contact-row">
+              <span class="cr-left">
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                LinkedIn
+              </span>
+              <span class="cr-val">drhirani <span class="ext">↗</span></span>
+            </a>
+            <a href="https://github.com/DRHirani" target="_blank" rel="noopener" class="contact-row">
+              <span class="cr-left">
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.185 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.021C22 6.484 17.522 2 12 2z"/></svg>
+                GitHub
+              </span>
+              <span class="cr-val">DRHirani <span class="ext">↗</span></span>
+            </a>
+            <a href="tel:+919764345746" class="contact-row">
+              <span class="cr-left">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+                Phone
+              </span>
+              <span class="cr-val">+91 97643 45746</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /wrapper -->
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2025 Dhawal R. Hirani · Pune, India</span>
+    <a href="#hero" style="color:var(--muted);display:flex;align-items:center;gap:4px;transition:color .2s;"
+       onmouseover="this.style.color='var(--ink)'" onmouseout="this.style.color='var(--muted)'">
+      Back to top
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </a>
+  </footer>
+
+  <style>
+    @keyframes fadeIn  { from{opacity:0} to{opacity:1} }
+    @keyframes fadeUp  { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  </style>
+
+  <script>
+    /* ── Theme toggle ── */
+    const root = document.documentElement;
+    const btn  = document.getElementById('theme-toggle');
+    const saved = localStorage.getItem('theme') || 'light';
+    root.setAttribute('data-theme', saved);
+
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    /* ── Scroll reveal ── */
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    /* ── Active nav link ── */
+    const secs  = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.nav-links a');
+    const sio = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting)
+          links.forEach(l => {
+            l.style.color = l.getAttribute('href') === '#' + e.target.id
+              ? 'var(--ink)' : '';
+          });
+      });
+    }, { threshold: 0.45 });
+    secs.forEach(s => sio.observe(s));
+  </script>
+
+</body>
+</html>
