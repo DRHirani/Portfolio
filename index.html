@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dhawal R. Hirani — Software Developer</title>
+  <title>Dhawal R. Hirani — Junior Software Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -497,6 +497,162 @@
       background: var(--bg2);
     }
 
+    /* ── PROJECT ACTION BUTTONS ──────────────────── */
+    .proj-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+      min-width: 140px;
+    }
+    .btn-sm { padding: 7px 14px; font-size: .76rem; justify-content: center; }
+    .btn-dark, .btn-light { font-family: 'DM Sans', sans-serif; }
+
+    /* ── EXPERIENCE ──────────────────────────────── */
+    #experience { max-width: 960px; }
+    .exp-row {
+      padding: 28px 32px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      transition: background .2s;
+    }
+    .exp-row:last-child { border-bottom: none; }
+    .exp-row:hover { background: var(--bg2); }
+    .exp-row.featured { background: var(--bg2); }
+    .exp-row.featured:hover { background: var(--bg3); }
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .exp-org { font-size: .8rem; color: var(--muted); }
+    .exp-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: .83rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 4px;
+      max-width: 620px;
+    }
+    .exp-list li::before { content: '—'; position: absolute; left: 0; color: var(--border); }
+    .exp-list li strong { color: var(--ink2); font-weight: 500; }
+
+    /* ── MODALS ──────────────────────────────────── */
+    .modal {
+      position: fixed; inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(4px);
+    }
+    .modal.open { display: flex; animation: fadeIn .2s ease both; }
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      padding: 36px;
+      animation: fadeUp .3s ease both;
+    }
+    .modal-box.wide { max-width: 860px; }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px;
+      width: 34px; height: 34px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1.1rem;
+      line-height: 1;
+      transition: color .2s, background .2s, border-color .2s;
+    }
+    .modal-close:hover { color: var(--ink); background: var(--bg2); border-color: var(--ink); }
+    .modal-box h3 { font-size: 1.5rem; margin: 10px 0 12px; padding-right: 40px; }
+    .modal-lead { font-size: .88rem; color: var(--muted); line-height: 1.75; margin-bottom: 20px; }
+    .modal-label {
+      font-size: .7rem; font-weight: 500;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--muted);
+      margin: 22px 0 10px;
+    }
+    .modal-list li {
+      position: relative;
+      padding: 0 0 8px 18px;
+      font-size: .86rem;
+      color: var(--ink2);
+      line-height: 1.7;
+    }
+    .modal-list li::before { content: '→'; position: absolute; left: 0; color: var(--muted); }
+    .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+
+    /* gallery */
+    .shot-stage {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg2);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .shot-stage img { width: 100%; height: 100%; object-fit: contain; }
+    .shot-ph {
+      display: none;
+      flex-direction: column; align-items: center; gap: 8px;
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+    .shot-ph code { background: var(--tag-bg); color: var(--tag-ink); padding: 2px 8px; border-radius: 4px; font-size: .74rem; }
+    .shot-stage.empty .shot-ph { display: flex; }
+    .shot-stage.empty img { display: none; }
+    .shot-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .shot-nav:hover { background: var(--bg3); }
+    .shot-nav.prev { left: 12px; }
+    .shot-nav.next { right: 12px; }
+    .shot-caption { font-size: .8rem; color: var(--muted); margin: 12px 0 14px; text-align: center; }
+    .shot-thumbs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .shot-thumb {
+      font-family: 'DM Sans', sans-serif;
+      font-size: .72rem;
+      padding: 5px 12px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .shot-thumb:hover { color: var(--ink); border-color: var(--ink); }
+    .shot-thumb.active { background: var(--accent); color: var(--accent-inv); border-color: var(--accent); }
+    body.modal-open { overflow: hidden; }
+
     /* ── EDUCATION ───────────────────────────────── */
     #education { max-width: 960px; }
 
@@ -758,6 +914,11 @@
       .wrapper { margin-right: 48px; }
       nav { right: 48px; }
       footer { margin-right: 48px; padding: 20px; }
+      .project-row { grid-template-columns: 1fr; padding: 24px 20px; }
+      .proj-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+      .exp-row { padding: 24px 20px; }
+      .exp-head { flex-direction: column; gap: 8px; }
+      .modal-box { padding: 28px 20px; }
     }
   </style>
 </head>
@@ -804,6 +965,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#stack">Stack</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -826,9 +988,9 @@
         </h1>
 
         <p class="hero-sub" style="animation:fadeUp .65s .15s ease both;">
-          <strong>Software Developer</strong> based in Pune.
-          I build full-stack applications with clean backends and intuitive frontends —
-          using Java, Spring Boot, and ReactJS.
+          <strong>Junior Software Engineer</strong> based in Pune.
+          I build React web apps backed by REST APIs, and lately AI-powered
+          products using LLMs, RAG, Python, and FastAPI.
         </p>
 
         <div class="hero-actions" style="animation:fadeUp .65s .25s ease both;">
@@ -841,16 +1003,16 @@
 
         <div class="hero-stats" style="animation:fadeUp .65s .35s ease both;">
           <div class="stat-item">
-            <div class="num">3+</div>
+            <div class="num">3</div>
             <div class="label">Projects Built</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">1+ yr</div>
+            <div class="label">Internship Exp.</div>
           </div>
           <div class="stat-item">
             <div class="num">89.66%</div>
             <div class="label">Diploma Score</div>
-          </div>
-          <div class="stat-item">
-            <div class="num">SIH '24</div>
-            <div class="label">Team Lead</div>
           </div>
           <div class="stat-item">
             <div class="num">B.E.</div>
@@ -865,19 +1027,18 @@
       <p class="sec-eyebrow reveal">01 — About Me</p>
       <div class="about-grid">
         <div class="reveal d1">
-          <h2>Detail-oriented developer with a taste for clean code.</h2>
+          <h2>Developer who enjoys turning ideas into working software.</h2>
         </div>
         <div class="reveal d2">
           <div class="about-body">
             <p>
-              I'm a <strong>Computer Engineering graduate</strong> from Savitribai Phule Pune University
-              with a strong foundation in Java and Spring Boot, complemented by hands-on experience
-              building modern React frontends.
+              I'm a <strong>STEM graduate (B.E., 2025)</strong> with <strong>1+ year of internship experience</strong>
+              in software development. I've built React web applications that connect to REST APIs,
+              and lately I've been building <strong>AI-powered apps with LLMs</strong>.
             </p>
             <p>
-              I bring an <strong>analytical approach</strong> to debugging and problem-solving, and can
-              quickly learn emerging tools. I've led teams, shipped projects end-to-end, and I'm
-              actively expanding into ML, cloud computing, and game development.
+              I like debugging and making things faster and cleaner. I'm a quick learner, welcome
+              feedback, and communicate clearly so everyone stays on the same page.
             </p>
           </div>
           <div class="info-rows">
@@ -891,7 +1052,7 @@
             </div>
             <div class="info-row">
               <span class="key">Focus</span>
-              <span class="val">Full-Stack Development</span>
+              <span class="val">Full-Stack & AI Apps</span>
             </div>
             <div class="info-row">
               <span class="key">Availability</span>
@@ -915,50 +1076,65 @@
         <div class="stack-cell">
           <div class="stack-cell-title">Languages</div>
           <div class="tags">
-            <span class="tag">Java</span>
             <span class="tag">Python</span>
+            <span class="tag">Core Java</span>
             <span class="tag">JavaScript</span>
-            <span class="tag">HTML / CSS</span>
             <span class="tag">SQL</span>
           </div>
         </div>
         <div class="stack-cell">
           <div class="stack-cell-title">Frameworks & Databases</div>
           <div class="tags">
-            <span class="tag">Spring Boot</span>
-            <span class="tag">Spring AI</span>
             <span class="tag">ReactJS</span>
-            <span class="tag">Vite</span>
+            <span class="tag">FastAPI</span>
             <span class="tag">Streamlit</span>
+            <span class="tag">LangChain</span>
             <span class="tag">MySQL</span>
-            <span class="tag">MongoDB</span>
-            <span class="tag">JDBC</span>
           </div>
         </div>
         <div class="stack-cell">
-          <div class="stack-cell-title">DevOps & Tools</div>
+          <div class="stack-cell-title">Cloud & DevOps</div>
           <div class="tags">
+            <span class="tag">OpenAI API</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Kubernetes (basics)</span>
             <span class="tag">Git</span>
             <span class="tag">GitHub</span>
-            <span class="tag">Docker</span>
-            <span class="tag">Kubernetes</span>
-            <span class="tag">Render</span>
-            <span class="tag">Netlify</span>
-            <span class="tag">RESTful APIs</span>
+            <span class="tag">REST APIs</span>
           </div>
         </div>
         <div class="stack-cell">
-          <div class="stack-cell-title">Interests</div>
+          <div class="stack-cell-title">Data & AI</div>
           <div class="tags">
-            <span class="tag">UI/UX Design</span>
-            <span class="tag">Machine Learning</span>
-            <span class="tag">Cloud Computing</span>
-            <span class="tag">Game Dev</span>
-            <span class="tag">Linux</span>
-            <span class="tag">Web3</span>
-            <span class="tag">Solidity</span>
+            <span class="tag">RAG</span>
+            <span class="tag">Prompt Engineering</span>
+            <span class="tag">Data Pipelines</span>
+            <span class="tag">Machine Learning (basics)</span>
+            <span class="tag">Data Warehousing (basics)</span>
+            <span class="tag">Tableau</span>
+            <span class="tag">Power BI</span>
           </div>
         </div>
+        <!-- <div class="stack-cell">
+          <div class="stack-cell-title">Project Management</div>
+          <div class="tags">
+            <span class="tag">Agile (Scrum basics)</span>
+            <span class="tag">Jira</span>
+            <span class="tag">Trello</span>
+            <span class="tag">MS Excel</span>
+            <span class="tag">Status Reporting</span>
+            <span class="tag">Cross-Functional Teamwork</span>
+          </div>
+        </div> -->
+        <!-- <div class="stack-cell">
+          <div class="stack-cell-title">Core Concepts</div>
+          <div class="tags">
+            <span class="tag">Data Structures & Algorithms</span>
+            <span class="tag">OOP</span>
+            <span class="tag">DBMS</span>
+            <span class="tag">CRUD Operations</span>
+          </div>
+        </div> -->
       </div>
     </section>
 
@@ -969,76 +1145,119 @@
 
       <div class="projects-list reveal d2">
 
-        <!-- Captily -->
         <div class="project-row featured">
           <div>
             <div class="proj-meta">
               <span class="proj-num">01</span>
-              <span class="proj-badge ongoing">Ongoing</span>
+              <span class="proj-badge ongoing">Sept 2026 — Present</span>
             </div>
-            <h3>Captily — Expense Tracker</h3>
+            <h3>Capitly — AI-Assisted Expense Tracker</h3>
             <p class="proj-desc">
-              Full-stack financial tracker with a <strong>React frontend</strong> and <strong>Spring Boot backend</strong>.
-              Features an interactive dashboard, custom expense categories, and automated
-              <strong>Spring Email</strong> reports sent to users' inboxes. Deployed on Render + Netlify.
+              A <strong>React web app</strong> to add, view and categorize daily expenses, integrated with <strong>FastAPI</strong> REST endpoints and a MySQL database. Uses the <strong>OpenAI API</strong> to suggest categories and generate monthly summaries.
             </p>
             <div class="tags">
-              <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">ReactJS</span>
-              <span class="tag">MySQL</span><span class="tag">Spring Email</span><span class="tag">Render</span><span class="tag">Netlify</span>
+              <span class="tag">ReactJS</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">MySQL</span><span class="tag">GitHub</span>
             </div>
           </div>
-          <div class="proj-links">
-            <a href="https://github.com/DRHirani" target="_blank" rel="noopener" title="GitHub">
-              <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.185 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.021C22 6.484 17.522 2 12 2z"/></svg>
-            </a>
+          <div class="proj-actions">
+            <button class="btn btn-dark btn-sm" data-open="details" data-key="capitly" type="button"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Details</button>
+            <button class="btn btn-light btn-sm" data-open="shots" data-key="capitly" type="button"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> Screenshots</button>
+            <a class="btn btn-light btn-sm" href="https://github.com/DRHirani" target="_blank" rel="noopener" title="GitHub"><svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.185 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.021C22 6.484 17.522 2 12 2z"/></svg> Code</a>
           </div>
         </div>
 
-        <!-- VibeScribe -->
         <div class="project-row">
           <div>
             <div class="proj-meta">
               <span class="proj-num">02</span>
-              <span class="proj-badge done">Mar 2026</span>
+              <span class="proj-badge done">Jul 2026 — Aug 2026</span>
             </div>
             <h3>VibeScribe — AI Audio Transcriber</h3>
             <p class="proj-desc">
-              Upload audio files for automated <strong>speech-to-text</strong> via Spring AI.
-              Integrated <strong>ChatGPT API</strong> to refine transcriptions and display them in a clean React UI built with Vite.
+              Upload an audio file and get a transcription through <strong>FastAPI</strong> endpoints powered by OpenAI's <strong>Whisper API</strong>, followed by a <strong>GPT-based clean-up</strong> step for grammar and punctuation.
             </p>
             <div class="tags">
-              <span class="tag">Java</span><span class="tag">Spring AI</span>
-              <span class="tag">ReactJS</span><span class="tag">Vite</span><span class="tag">ChatGPT API</span>
+              <span class="tag">ReactJS</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">Whisper</span><span class="tag">GPT</span><span class="tag">Docker</span><span class="tag">GitHub</span>
             </div>
           </div>
-          <div class="proj-links">
-            <a href="https://github.com/DRHirani" target="_blank" rel="noopener" title="GitHub">
-              <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.185 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.021C22 6.484 17.522 2 12 2z"/></svg>
-            </a>
+          <div class="proj-actions">
+            <button class="btn btn-dark btn-sm" data-open="details" data-key="vibescribe" type="button"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Details</button>
+            <button class="btn btn-light btn-sm" data-open="shots" data-key="vibescribe" type="button"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> Screenshots</button>
+            <a class="btn btn-light btn-sm" href="https://github.com/DRHirani" target="_blank" rel="noopener" title="GitHub"><svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.185 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.021C22 6.484 17.522 2 12 2z"/></svg> Code</a>
           </div>
         </div>
 
-        <!-- PulseFlow -->
         <div class="project-row">
           <div>
             <div class="proj-meta">
               <span class="proj-num">03</span>
-              <span class="proj-badge done">Jan 2026</span>
+              <span class="proj-badge done">May 2026 — Jun 2026</span>
             </div>
-            <h3>PulseFlow — Hospital Management System</h3>
+            <h3>DocuChat — RAG Chatbot for Document Q&A</h3>
             <p class="proj-desc">
-              Command-line <strong>HMS built from scratch in Java</strong>, connected to MySQL via JDBC.
-              Handles patient registration, doctor lookup, and appointment scheduling reliably.
+              A <strong>Retrieval-Augmented Generation</strong> pipeline that chunks PDFs into a vector database and answers queries with <strong>source references</strong>. Served via a Streamlit UI and containerized with Docker.
             </p>
             <div class="tags">
-              <span class="tag">Java</span><span class="tag">JDBC</span><span class="tag">MySQL</span><span class="tag">CLI</span>
+              <span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">Streamlit</span><span class="tag">Docker</span><span class="tag">GitHub</span>
             </div>
           </div>
-          <div class="proj-links">
-            <a href="https://github.com/DRHirani" target="_blank" rel="noopener" title="GitHub">
-              <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.185 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.021C22 6.484 17.522 2 12 2z"/></svg>
-            </a>
+          <div class="proj-actions">
+            <button class="btn btn-dark btn-sm" data-open="details" data-key="docuchat" type="button"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Details</button>
+            <button class="btn btn-light btn-sm" data-open="shots" data-key="docuchat" type="button"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> Screenshots</button>
+            <a class="btn btn-light btn-sm" href="https://github.com/DRHirani" target="_blank" rel="noopener" title="GitHub"><svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.185 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.021C22 6.484 17.522 2 12 2z"/></svg> Code</a>
           </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <p class="sec-eyebrow reveal">04 — Experience</p>
+      <h2 class="reveal d1" style="margin-bottom:32px;">Where I've worked.</h2>
+
+      <div class="projects-list reveal d2">
+
+        <div class="exp-row featured">
+          <div class="exp-head">
+            <div>
+              <h3>DTP Operator (Part-Time)</h3>
+              <p class="exp-org">Champions Academy · Pune</p>
+            </div>
+            <span class="proj-badge ongoing">Dec 2025 — Present</span>
+          </div>
+          <ul class="exp-list">
+            <li>Built a <strong>Python image-to-LaTeX tool</strong>, cutting content creation time from 5 to 3 hours (40% improvement).</li>
+            <li>Improved test report resolution speed by <strong>40%</strong> on the Classplus portal.</li>
+          </ul>
+        </div>
+
+        <div class="exp-row">
+          <div class="exp-head">
+            <div>
+              <h3>Software Development Intern</h3>
+              <p class="exp-org">YelloCoin · Pune</p>
+            </div>
+            <span class="proj-badge done">Jul 2025 — Oct 2025</span>
+          </div>
+          <ul class="exp-list">
+            <li>Optimized the billing module in Java using SVG-based rendering, speeding up transaction processing by <strong>20%</strong>.</li>
+            <li>Helped reduce application size by <strong>30%</strong> by optimizing assets and resources.</li>
+          </ul>
+        </div>
+
+        <div class="exp-row">
+          <div class="exp-head">
+            <div>
+              <h3>Software Developer Intern</h3>
+              <p class="exp-org">Ventures Digital India · Pune</p>
+            </div>
+            <span class="proj-badge done">Jan 2025 — Jun 2025</span>
+          </div>
+          <ul class="exp-list">
+            <li>Developed a <strong>banking application in Core Java</strong> covering the full development lifecycle, including testing and debugging.</li>
+            <li>Implemented user authentication and account management modules for secure transactions.</li>
+          </ul>
         </div>
 
       </div>
@@ -1046,7 +1265,7 @@
 
     <!-- EDUCATION -->
     <section id="education">
-      <p class="sec-eyebrow reveal">04 — Education & Credentials</p>
+      <p class="sec-eyebrow reveal">05 — Education & Credentials</p>
       <h2 class="reveal d1" style="margin-bottom:40px;">My background.</h2>
 
       <div class="edu-grid">
@@ -1062,6 +1281,10 @@
             <p class="inst">Savitribai Phule Pune University<br>
               <span style="font-size:.72rem;">JSPM's Jaywantrao College of Engineering</span>
             </p>
+            <span class="score">
+              <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              CGPA 7.84
+            </span>
           </div>
 
           <div class="edu-card">
@@ -1072,7 +1295,7 @@
             <p class="inst">M.S.B.T.E · Bharati Vidyapeeth's JNIT</p>
             <span class="score">
               <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              89.66% — Distinction
+              Percentage 89.66%
             </span>
           </div>
 
@@ -1134,7 +1357,7 @@
 
     <!-- CONTACT -->
     <section id="contact">
-      <p class="sec-eyebrow reveal">05 — Contact</p>
+      <p class="sec-eyebrow reveal">06 — Contact</p>
       <div class="contact-grid">
         <div class="reveal d1">
           <h2 class="contact-headline">Let's work<br>together.</h2>
@@ -1184,9 +1407,43 @@
 
   </div><!-- /wrapper -->
 
+  <!-- PROJECT DETAILS POPUP -->
+  <div class="modal" id="modal-details" role="dialog" aria-modal="true" aria-labelledby="md-title">
+    <div class="modal-box">
+      <button class="modal-close" data-close aria-label="Close">×</button>
+      <div class="proj-meta"><span class="proj-num" id="md-num"></span><span class="proj-badge" id="md-badge"></span></div>
+      <h3 id="md-title"></h3>
+      <p class="modal-lead" id="md-lead"></p>
+      <p class="modal-label">What I built</p>
+      <ul class="modal-list" id="md-bullets"></ul>
+      <p class="modal-label">Tech stack</p>
+      <div class="tags" id="md-tags"></div>
+      <div class="modal-actions">
+        <a class="btn btn-dark" href="https://github.com/DRHirani" target="_blank" rel="noopener">View on GitHub</a>
+        <button class="btn btn-light" type="button" id="md-to-shots">View Screenshots</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT SCREENSHOTS POPUP -->
+  <div class="modal" id="modal-shots" role="dialog" aria-modal="true" aria-labelledby="ms-title">
+    <div class="modal-box wide">
+      <button class="modal-close" data-close aria-label="Close">×</button>
+      <h3 id="ms-title"></h3>
+      <div class="shot-stage" id="ms-stage">
+        <img id="ms-img" alt="" />
+        <div class="shot-ph"><span>Screenshot not added yet</span><code id="ms-path"></code></div>
+        <button class="shot-nav prev" id="ms-prev" aria-label="Previous screenshot">‹</button>
+        <button class="shot-nav next" id="ms-next" aria-label="Next screenshot">›</button>
+      </div>
+      <p class="shot-caption" id="ms-cap"></p>
+      <div class="shot-thumbs" id="ms-thumbs"></div>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer>
-    <span>© 2025 Dhawal R. Hirani · Pune, India</span>
+    <span>© 2026 Dhawal R. Hirani · Pune, India</span>
     <a href="#hero" style="color:var(--muted);display:flex;align-items:center;gap:4px;transition:color .2s;"
        onmouseover="this.style.color='var(--ink)'" onmouseout="this.style.color='var(--muted)'">
       Back to top
@@ -1233,6 +1490,122 @@
       });
     }, { threshold: 0.45 });
     secs.forEach(s => sio.observe(s));
+  
+    /* ── Project popups ── */
+    const PROJECTS = {
+      capitly: {
+        num: '01', badge: 'Sept 2026 — Present', badgeCls: 'ongoing',
+        title: 'Capitly — AI-Assisted Expense Tracker',
+        lead: 'A web app for tracking everyday spending, with AI help for categorizing expenses and summarizing each month.',
+        bullets: [
+          'Built a React web app to add, view and categorize daily expenses.',
+          'Integrated the frontend with FastAPI REST endpoints and a MySQL database.',
+          'Using the OpenAI API to suggest a category for each expense and generate a short monthly summary report.'
+        ],
+        tags: ['ReactJS','Python','FastAPI','MySQL','GitHub'],
+        shots: [
+          { src: 'screenshots/capitly-1.png', cap: 'Dashboard' },
+          { src: 'screenshots/capitly-2.png', cap: 'Add & categorize expenses' },
+          { src: 'screenshots/capitly-3.png', cap: 'AI monthly summary' }
+        ]
+      },
+      vibescribe: {
+        num: '02', badge: 'Jul 2026 — Aug 2026', badgeCls: 'done',
+        title: 'VibeScribe — AI Audio Transcriber',
+        lead: 'Upload an audio file, get a clean transcript back.',
+        bullets: [
+          'Built a React app where a user uploads an audio file and receives the transcription, using FastAPI endpoints and OpenAI\'s Whisper API.',
+          'Added a GPT-based transcript clean-up step for grammar and punctuation.'
+        ],
+        tags: ['ReactJS','JavaScript','Python','Whisper API','GPT','Docker','GitHub'],
+        shots: [
+          { src: 'screenshots/vibescribe-1.png', cap: 'Audio upload' },
+          { src: 'screenshots/vibescribe-2.png', cap: 'Raw transcription' },
+          { src: 'screenshots/vibescribe-3.png', cap: 'Cleaned-up transcript' }
+        ]
+      },
+      docuchat: {
+        num: '03', badge: 'May 2026 — Jun 2026', badgeCls: 'done',
+        title: 'DocuChat — RAG Chatbot for Document Q&A',
+        lead: 'A GenAI data pipeline that lets you ask questions about your PDFs and get answers with sources.',
+        bullets: [
+          'Built a Retrieval-Augmented Generation (RAG) pipeline that takes PDFs, chunks the content into a vector database and answers queries with source references.',
+          'Tuned prompts and retrieval parameters (chunk size, top-k), served via a Streamlit UI and containerized with Docker.'
+        ],
+        tags: ['Python','LangChain','Streamlit','Docker','GitHub'],
+        shots: [
+          { src: 'screenshots/docuchat-1.png', cap: 'Upload PDFs' },
+          { src: 'screenshots/docuchat-2.png', cap: 'Question & answer' },
+          { src: 'screenshots/docuchat-3.png', cap: 'Source references' }
+        ]
+      }
+    };
+
+    const $ = id => document.getElementById(id);
+    const mDetails = $('modal-details'), mShots = $('modal-shots');
+    let curKey = null, curShot = 0, lastFocus = null;
+
+    function openModal(m) {
+      lastFocus = document.activeElement;
+      m.classList.add('open');
+      document.body.classList.add('modal-open');
+      m.querySelector('.modal-close').focus();
+    }
+    function closeModals() {
+      [mDetails, mShots].forEach(m => m.classList.remove('open'));
+      document.body.classList.remove('modal-open');
+      if (lastFocus) lastFocus.focus();
+    }
+
+    function openDetails(key) {
+      const p = PROJECTS[key]; curKey = key;
+      $('md-num').textContent = p.num;
+      const b = $('md-badge'); b.textContent = p.badge; b.className = 'proj-badge ' + p.badgeCls;
+      $('md-title').textContent = p.title;
+      $('md-lead').textContent = p.lead;
+      $('md-bullets').innerHTML = p.bullets.map(t => '<li>' + t + '</li>').join('');
+      $('md-tags').innerHTML = p.tags.map(t => '<span class="tag">' + t + '</span>').join('');
+      mShots.classList.remove('open');
+      openModal(mDetails);
+    }
+
+    function showShot(i) {
+      const p = PROJECTS[curKey], n = p.shots.length;
+      curShot = (i + n) % n;
+      const sh = p.shots[curShot], img = $('ms-img'), stage = $('ms-stage');
+      stage.classList.remove('empty');
+      img.onerror = () => { stage.classList.add('empty'); $('ms-path').textContent = sh.src; };
+      img.alt = sh.cap; img.src = sh.src;
+      $('ms-cap').textContent = (curShot + 1) + ' / ' + n + ' · ' + sh.cap;
+      document.querySelectorAll('.shot-thumb').forEach((t, k) => t.classList.toggle('active', k === curShot));
+    }
+
+    function openShots(key) {
+      const p = PROJECTS[key]; curKey = key;
+      $('ms-title').textContent = p.title + ' — Screenshots';
+      $('ms-thumbs').innerHTML = p.shots.map((s, k) =>
+        '<button class="shot-thumb" type="button" data-i="' + k + '">' + s.cap + '</button>').join('');
+      mDetails.classList.remove('open');
+      showShot(0);
+      openModal(mShots);
+    }
+
+    document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+      b.dataset.open === 'details' ? openDetails(b.dataset.key) : openShots(b.dataset.key);
+    }));
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeModals));
+    [mDetails, mShots].forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModals(); }));
+    $('md-to-shots').addEventListener('click', () => openShots(curKey));
+    $('ms-prev').addEventListener('click', () => showShot(curShot - 1));
+    $('ms-next').addEventListener('click', () => showShot(curShot + 1));
+    $('ms-thumbs').addEventListener('click', e => { const t = e.target.closest('.shot-thumb'); if (t) showShot(+t.dataset.i); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModals();
+      if (mShots.classList.contains('open')) {
+        if (e.key === 'ArrowLeft') showShot(curShot - 1);
+        if (e.key === 'ArrowRight') showShot(curShot + 1);
+      }
+    });
   </script>
 
 </body>
